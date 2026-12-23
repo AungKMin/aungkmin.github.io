@@ -38,6 +38,13 @@ test('recovers from an unknown hash route', () => {
   expect(screen.getByRole('heading', { name: "Hello! I'm Aung." })).toBeInTheDocument();
 });
 
+test.each(['/#/projects/', '/#/Projects'])('renders the Projects heading for %s', url => {
+  window.history.replaceState(null, '', url);
+  renderApp();
+  expect(screen.getByRole('heading', { name: 'Projects', level: 1 })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'React Algorithm Visualizer', level: 2 })).toBeInTheDocument();
+});
+
 test('closes the mobile drawer after selecting a page', async () => {
   const matchMedia = window.matchMedia;
   vi.spyOn(window, 'matchMedia').mockImplementation(query => ({

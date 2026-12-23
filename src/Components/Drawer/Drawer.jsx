@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Link, NavLink, useLocation} from 'react-router-dom';
+import {Link, NavLink, useMatch} from 'react-router-dom';
 import AppBar from '@mui/material/AppBar';
 import CssBaseline from '@mui/material/CssBaseline';
 import Divider from '@mui/material/Divider';
@@ -124,7 +124,6 @@ export default () => {
   const { classes } = useStyles();
 
   const theme = useTheme();
-  const location = useLocation();
 
   // Replaces the removed <Hidden implementation="js"> component: the drawers are
   // mounted conditionally at the same 600px boundary as before.
@@ -134,7 +133,7 @@ export default () => {
   const [mobileOpen, setMobileOpen] = useState(false); // drawer open or closed for mobile
 
   const closeDrawer = () => setMobileOpen(false);
-  const isProjects = location.pathname === '/projects';
+  const isProjects = useMatch('/projects');
 
   // the components to be contained in drawer
   const drawerContents = (
