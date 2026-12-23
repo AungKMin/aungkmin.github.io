@@ -1,14 +1,18 @@
-import React, {useState} from 'react';
-import clsx from 'clsx';
-import {Card, CardMedia, CardContent, CardActions, Collapse, Typography, IconButton, List, ListItem, ListItemIcon, ListItemText, Chip} from '@mui/material';
+import React, {useId, useState} from 'react';
+import {Card, CardMedia, CardContent, CardActions, Typography, IconButton, List, ListItem, ListItemIcon, ListItemText, Chip} from '@mui/material';
 import {makeStyles} from 'tss-react/mui';
 import MoreVertIcon from '@mui/icons-material/MoreVert';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkIcon from '@mui/icons-material/Link';
 import devpost from '../../images/devpost.png';
 
-import { LIGHTGRAY, DARKGRAY, LIGHTBLUE, DARKBLUE, SEMIBLUE, SEMIGRAY, ICONGRAY } from "../../constants/constants";
+import { LIGHTGRAY, DARKBLUE } from "../../constants/constants";
 
+const projectLinkTypes = {
+    GitHub: { label: 'GitHub repository', icon: <GitHubIcon/> },
+    Devpost: { label: 'Devpost page', icon: <img src={devpost} alt="" width={28} height={28}/> },
+    Link: { label: 'Demo', icon: <LinkIcon/> },
+};
 
 const useStyles = makeStyles()((theme) => ({ 
 
@@ -17,46 +21,22 @@ const useStyles = makeStyles()((theme) => ({
         color: `${LIGHTGRAY}!important`
     },
 
-    content: {
-        flexGrow: 1,
-        padding: theme.spacing(3),
-        backgroundColor: SEMIGRAY
-    },
-
-    toolbarHeight: theme.mixins.toolbar,
-
     // the container holding the project
     projectBox: { 
-        position: 'relative',
         margin: theme.spacing(1),
     },
 
     // button to expand the expanded content
-    expandButtonUnexpanded: { 
+    expandButton: {
         marginLeft: 'auto',
-        color: ICONGRAY
-    },
-
-    // expand button when expanded
-    expandButtonExpanded: { 
-        marginLeft: 'auto',
-        color: DARKBLUE,
-    },
-
-    // for icons that are img tags
-    imgIcon: { 
-        width: 28,
+        '&[aria-expanded="true"]': {
+            color: DARKBLUE,
+        },
     },
     
     media: { 
-        height: 0,
-        // paddingTop: '56.25%',
-        paddingTop: '56.25%',
-    },
-
-    // image inside media
-    mediaImage: { 
-        objectFit: 'contain',           
+        aspectRatio: '16 / 9',
+        objectFit: 'cover',
     },
     
     projectTitle: { 
@@ -79,31 +59,6 @@ const useStyles = makeStyles()((theme) => ({
             marginRight: theme.spacing(0.5),
             marginBottom: theme.spacing(0.5)
         },
-    },
-    
-    // expanded content
-    expandedContent: { 
-        position: 'absolute',
-        width: '100%',
-        backgroundColor: LIGHTGRAY,
-    },
-    
-    // thee expanded content when hidden
-    expandedContentHide: { 
-        opacity: 0,
-        visibility: 'hidden',
-        bottom: '14%', // the icons bar is 14%
-        width: '100%',
-        height: 0,
-        filter: `drop-shadow(.5rem .5rem 1rem ${DARKGRAY})`,
-        transition: '300ms ease-out',
-    },
-    
-    // the expanded content when visible 
-    expandedContentShow: { 
-        bottom: '14%', 
-        height: '85%', // 100% - 1%[the top margin] - 14%[the bottom icons bar]  
-        transition: 'height 300ms ease-out',
     },
     
     dot: { 
@@ -134,12 +89,6 @@ const useStyles = makeStyles()((theme) => ({
         fontSize: '0.9rem',
     },
 
-    // take some space for very thin screens (galaxy fold)
-    spaceFill: { 
-        '@media only screen and (max-width: 300px)': { 
-            height: 150
-        }
-    },
     })
 )
 
@@ -149,19 +98,17 @@ export default (props) => {
     const { classes } = useStyles();
 
     const [isExpanded, setIsExpanded] = useState(false);
-
-    // handle when user clicks expand button
-    const handleOpen = function () { 
-        setIsExpanded(!isExpanded);
-    }
+    const detailsId = useId();
 
     return (
         <Card className={classes.projectBox}>
             <CardMedia 
+                component="img"
                 className={classes.media}
                 image={props.img}
-                title="Project image"
-                classes={{root: classes.mediaImage}}
+                alt=""
+                loading="lazy"
+                decoding="async"
             />
             <CardContent className={classes.cardContent}>
                 <div className={classes.chipContainer}>
@@ -174,35 +121,30 @@ export default (props) => {
                 <Typography gutterBottom variant="h5" component="h2" className={classes.projectTitle}>
                     {props.title}
                 </Typography> 
-                <Typography variant="body2" color="textSecondary" component="p">
+                <Typography variant="body2" color="textPrimary" component="p">
                     {props.description}
                 </Typography>
-                <div className={classes.spaceFill}> </div>
             </CardContent>
             <CardActions className={classes.cardActions} disableSpacing>
-                {
-                    Object.entries(props.links).map(([key, value], index) => ( 
-                            (key === 'GitHub') ? (<a key={key} href={`${value}`} target="_blank"> <IconButton> <GitHubIcon/> </IconButton> </a>) :
-                            (key === 'Devpost') ? (<a key={key} href={`${value}`} target="_blank"> <IconButton> <img className={classes.imgIcon} src={devpost}/> </IconButton> </a>) : 
-                            (<a key={key} href={`${value}`} target="_blank"> <IconButton> <LinkIcon/> </IconButton> </a>)
-                        )   
-                    )
-                }
-                <IconButton aria-label="more information" className={isExpanded ? classes.expandButtonExpanded : classes.expandButtonUnexpanded} onClick={handleOpen}>
+                {Object.entries(props.links).map(([key, href]) => {
+                    const {label, icon} = projectLinkTypes[key];
+                    return (
+                        <IconButton key={key} component="a" href={href} target="_blank" rel="noopener noreferrer" aria-label={`${props.title}: ${label}`}>
+                            {icon}
+                        </IconButton>
+                    );
+                })}
+                <IconButton
+                    aria-label={`More information about ${props.title}`}
+                    aria-controls={detailsId}
+                    aria-expanded={isExpanded}
+                    className={classes.expandButton}
+                    onClick={() => setIsExpanded(expanded => !expanded)}
+                >
                     <MoreVertIcon/>
                 </IconButton>
             </CardActions>
-            <CardContent className={clsx({[classes.expandedContent]: true, [classes.expandedContentShow]: isExpanded, [classes.expandedContentHide]: !isExpanded})}>
-               <div className={classes.chipContainer}>
-                    {
-                        props.technologies.map((item) => ( 
-                            <Chip key={item} className={classes.chip} size="small" label={item}/>
-                        ))
-                    }
-                </div>
-                <Typography gutterBottom variant="h5" component="h2" className={classes.projectTitle}>
-                    {props.title}
-                </Typography> 
+            <CardContent id={detailsId} className={classes.cardContent} hidden={!isExpanded}>
                 <List className={classes.list}>
                     {
                         props.points.map((item) => ( 

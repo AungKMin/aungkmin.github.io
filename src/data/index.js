@@ -4,7 +4,7 @@ export const introText = {
     text2: "I'm proficient with C++, C, Python, and JavaScript. I've also used Java, C#, and Go.",
     text3: "I've worked on scalable distributed systems, microservice architecture design, continuous integration and deployment, machine learning compilers, web apps, and mobile apps. I've also built hardware projects using a Raspberry Pi and an STM32 Nucleo board.",
     links: {
-        "Linkedin":"https://www.linkedin.com/in/aung-khant-min/", 
+        "LinkedIn":"https://www.linkedin.com/in/aung-khant-min/",
         "Resume":"https://drive.google.com/file/d/1rcfbY0dtadCyouyKBviOY1M45z5qhCPx/view?usp=sharing", 
         "GitHub":"https://github.com/AungKMin", 
         "Devpost":"https://devpost.com/AungKMin", 
@@ -88,7 +88,7 @@ export const projectsArray = [
             'Submitted to ULHacks; worked solo.', 
             'Features include authentication, CRUD capability for contacts and contact methods, a search engine for contacts, and customizable categories for contacts and contact methods.',
         ], 
-        links: {"Devpost": "https://devpost.com/software/network-manager", "GitHub": 'https://github.com/AungKMin/network-manager', 'Link': 'https://network-managr.herokuapp.com/'},
+        links: {"Devpost": "https://devpost.com/software/network-manager", "GitHub": 'https://github.com/AungKMin/network-manager'},
         img: 'networkManager.png'
     },
     {
