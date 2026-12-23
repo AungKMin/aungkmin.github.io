@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Link} from 'react-router-dom';
+import {Link, NavLink, useMatch} from 'react-router-dom';
 import AppBar from '@mui/material/AppBar';
 import CssBaseline from '@mui/material/CssBaseline';
 import Divider from '@mui/material/Divider';
@@ -15,7 +15,6 @@ import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import {useTheme} from '@mui/material/styles';
 import {makeStyles} from 'tss-react/mui';
-import { useLocation } from 'react-router-dom';
 // icons
 import MailIcon from '@mui/icons-material/MailRounded';
 import MenuIcon from '@mui/icons-material/Menu';
@@ -27,6 +26,15 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import DevpostIcon from '../../images/devpost.png'
 
 import { DRAWERWIDTH, DARKBLUE, LIGHTGRAY } from '../../constants/constants';
+import { introText } from '../../data';
+
+const profileIcons = {
+  LinkedIn: <LinkedInIcon/>,
+  Resume: <DescriptionIcon/>,
+  GitHub: <GitHubIcon/>,
+  Devpost: <img src={DevpostIcon} alt="" width={25} height={25}/>,
+  Email: <MailIcon/>,
+};
 
 const useStyles = makeStyles()((theme) => ({ 
   drawer: { 
@@ -52,7 +60,9 @@ const useStyles = makeStyles()((theme) => ({
       },
   }, 
 
-  toolbarHeight: theme.mixins.toolbar,
+  pageIcon: {
+      marginRight: theme.spacing(1),
+  },
 
   drawerPaper: { 
       width: DRAWERWIDTH,
@@ -82,18 +92,22 @@ const useStyles = makeStyles()((theme) => ({
 
   item: { 
       paddingLeft: 35,
+      '&[aria-current="page"]': {
+          fontWeight: 'bold',
+          color: DARKBLUE,
+          backgroundColor: 'rgba(0, 51, 153, 0.08)',
+      },
+      '& .MuiListItemText-primary': {
+          fontWeight: 'inherit',
+      },
   },
 
   drawerContentBox: { 
       overflow: 'hidden'
   },
 
-  imgIcon: { 
-      width: 25,
-      maxHeight: 25,
-  },
-
   link: { 
+      display: 'block',
       textDecoration: 'none',
       color: 'inherit',
   },
@@ -105,12 +119,11 @@ const useStyles = makeStyles()((theme) => ({
 }));
 
 
-export default (props) => { 
+export default () => {
 
   const { classes } = useStyles();
 
   const theme = useTheme();
-  const location = useLocation();
 
   // Replaces the removed <Hidden implementation="js"> component: the drawers are
   // mounted conditionally at the same 600px boundary as before.
@@ -119,83 +132,45 @@ export default (props) => {
 
   const [mobileOpen, setMobileOpen] = useState(false); // drawer open or closed for mobile
 
-  // Handler for drawer opening and closing
-  const handleDrawerToggle = () => { 
-    setMobileOpen(!mobileOpen);
-  }
+  const closeDrawer = () => setMobileOpen(false);
+  const isProjects = useMatch('/projects');
 
   // the components to be contained in drawer
   const drawerContents = (
-    <div className={classes.drawerContentBox}>
-      <Link to="/about" className={classes.link}>
+    <nav className={classes.drawerContentBox} aria-label="navigation" id="site-navigation">
+      <Link to="/about" onClick={closeDrawer} className={classes.link}>
         <div className={classes.drawerNameBox}>
-          <Typography variant="h5" className={classes.drawerFirstName}>Aung Khant</Typography>
-          <Typography variant="h5" className={classes.drawerLastName}>Min</Typography>
-          <Typography variant="p">Software Developer</Typography>
+          <Typography variant="h5" component="div" className={classes.drawerFirstName}>Aung Khant</Typography>
+          <Typography variant="h5" component="div" className={classes.drawerLastName}>Min</Typography>
+          <Typography>Software Developer</Typography>
         </div>
       </Link>
       <List>
-        <Link className={classes.link} to="/about">
           <ListItem disablePadding>
-            <ListItemButton className={classes.item}>
+            <ListItemButton component={NavLink} to="/about" onClick={closeDrawer} className={classes.item}>
               <ListItemIcon className={classes.icon}><AccountCircleIcon/></ListItemIcon>
               <ListItemText primary={"About"}/>
             </ListItemButton>
           </ListItem>
-        </Link>
-        <Link className={classes.link} to="/projects">
           <ListItem disablePadding>
-            <ListItemButton className={classes.item}>
+            <ListItemButton component={NavLink} to="/projects" onClick={closeDrawer} className={classes.item}>
               <ListItemIcon className={classes.icon}><SettingsIcon/></ListItemIcon>
               <ListItemText primary={"Projects"}/>
             </ListItemButton>
           </ListItem>
-        </Link>
       </List>
       <Divider/>
       <List>
-        <a className={classes.link} target="_blank" href="https://www.linkedin.com/in/aung-khant-min/">
-        <ListItem disablePadding>
-          <ListItemButton className={classes.item}>
-            <ListItemIcon className={classes.icon}><LinkedInIcon/></ListItemIcon>
-            <ListItemText primary={"Linkedin"}/>
-          </ListItemButton>
-        </ListItem>
-        </a>
-        <a className={classes.link} target="_blank" href="https://drive.google.com/file/d/1rcfbY0dtadCyouyKBviOY1M45z5qhCPx/view?usp=sharing">
-        <ListItem disablePadding>
-          <ListItemButton className={classes.item}>
-            <ListItemIcon className={classes.icon}><DescriptionIcon/></ListItemIcon>
-            <ListItemText primary={"Resume"}/>
-          </ListItemButton>
-        </ListItem>
-        </a>
-        <a className={classes.link} target="_blank" href="https://github.com/AungKMin">
-        <ListItem disablePadding>
-          <ListItemButton className={classes.item}>
-            <ListItemIcon className={classes.icon}><GitHubIcon/></ListItemIcon>
-            <ListItemText primary={"GitHub"}/>
-          </ListItemButton>
-        </ListItem>
-        </a>
-        <a className={classes.link} target="_blank" href="https://devpost.com/AungKMin">
-        <ListItem disablePadding>
-          <ListItemButton className={classes.item}>
-            <ListItemIcon className={classes.icon}><img src={DevpostIcon} className={classes.imgIcon}/></ListItemIcon>
-            <ListItemText primary={"Devpost"}/>
-          </ListItemButton>
-        </ListItem>
-        </a>
-        <a className={classes.link} target="_blank" href="mailto:aungkhantmin2014@gmail.com">
-        <ListItem disablePadding>
-          <ListItemButton className={classes.item}>
-            <ListItemIcon className={classes.icon}><MailIcon/></ListItemIcon>
-            <ListItemText primary={"Email"}/>
-          </ListItemButton>
-        </ListItem>
-        </a> 
+        {Object.entries(introText.links).map(([label, href]) => (
+          <ListItem key={label} disablePadding>
+            <ListItemButton component="a" href={href} target={label === 'Email' ? undefined : '_blank'} rel="noopener noreferrer" className={classes.item}>
+              <ListItemIcon className={classes.icon}>{profileIcons[label]}</ListItemIcon>
+              <ListItemText primary={label}/>
+            </ListItemButton>
+          </ListItem>
+        ))}
       </List>
-    </div>
+    </nav>
   );
 
   return (
@@ -207,31 +182,24 @@ export default (props) => {
         <Toolbar>
           <IconButton
             color="inherit"
-            aria-label="open drawer"
+            aria-label="Open navigation menu"
+            aria-expanded={mobileOpen}
+            aria-controls={isMobile ? 'site-navigation' : undefined}
             edge="start"
-            onClick={handleDrawerToggle}
+            onClick={() => setMobileOpen(true)}
             className={classes.menuButton}
           >
             <MenuIcon/>
           </IconButton>
-          <IconButton
-            color="inherit"
-            aria-label="open drawer"
-            edge="start"
-            onClick={handleDrawerToggle}
-          >
-            {
-              location.pathname === '/about' ? <AccountCircleIcon/> : location.pathname === '/projects' ? <SettingsIcon/> : null
-            }
-          </IconButton>
-          <Typography variant="h6" noWrap>
-            {`${location.pathname.charAt(1).toUpperCase()}${location.pathname.slice(2)}`}
+          {isProjects ? <SettingsIcon className={classes.pageIcon}/> : <AccountCircleIcon className={classes.pageIcon}/>}
+          <Typography variant="h6" component={isProjects ? 'h1' : 'div'} noWrap>
+            {isProjects ? 'Projects' : 'About'}
           </Typography>
         </Toolbar>
       </AppBar>
 
       {/*Navigation Drawer*/}
-      <nav className={classes.drawer} aria-label="navigation">
+      <div className={classes.drawer}>
 
         {/*Temporary Drawer for mobile*/}
         {isMobile && (
@@ -239,7 +207,7 @@ export default (props) => {
             variant="temporary"
             anchor="left"
             open={mobileOpen}
-            onClose={handleDrawerToggle}
+            onClose={closeDrawer}
             classes={{
               paper: classes.drawerPaper,
             }}
@@ -264,7 +232,7 @@ export default (props) => {
               {drawerContents}
             </Drawer>
         )}
-      </nav>
+      </div>
     </div>
   )
 

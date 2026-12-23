@@ -1,17 +1,23 @@
 import React from 'react';
 import {Link} from 'react-router-dom';
-import {Typography, Button, CardActions, IconButton} from '@mui/material';
+import {Typography, Button} from '@mui/material';
 import GitHubIcon from '@mui/icons-material/GitHub';
-import LinkIcon from '@mui/icons-material/Link';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import DescriptionIcon from '@mui/icons-material/Description';
 import MailIcon from '@mui/icons-material/Mail';
 
 import devpost from '../../images/devpost.png';
-import profile from '../../images/profile.jpg';
+import profile from '../../images/profile.webp';
 import {introText} from '../../data';
 import useStyles from './styles.js';
 
+const profileIcons = {
+    LinkedIn: <LinkedInIcon/>,
+    Resume: <DescriptionIcon/>,
+    GitHub: <GitHubIcon/>,
+    Devpost: <img src={devpost} alt="" width={28} height={28}/>,
+    Email: <MailIcon/>,
+};
 
 export default () => { 
 
@@ -23,7 +29,7 @@ export default () => {
             <div className={classes.container}>
                 <div className={classes.aboutBox}>
                     <div className={classes.profileBox}>
-                        <img className={classes.profileImage} src={profile}/>
+                        <img className={classes.profileImage} src={profile} alt="Portrait of Aung Khant Min" width={750} height={1000}/>
                     </div>
                     <div className={classes.textBox}>
                         <div className={classes.initialBox}>
@@ -31,20 +37,16 @@ export default () => {
                             <Typography component="p" className={classes.text}>{introText.text}</Typography>
                             <Typography component="p" className={classes.text}>{introText.text2}</Typography>
                             <Typography component="p" className={classes.text}>{introText.text3}</Typography>
-                            <Link style={{textDecoration: 'none'}} to="/projects"><Button className={classes.button}>See my projects!</Button></Link>
+                            <Button component={Link} to="/projects" className={classes.button}>See my projects!</Button>
                         </div>
                         <div className={classes.linkBarContainer}>
                             <div className={classes.linkBar}>
-                                {
-                                    Object.entries(introText.links).map(([key, value], index) => ( 
-                                            (key === 'Linkedin') ? (<a key={key} href={`${value}`} target="_blank" className={classes.link}> <IconButton> <LinkedInIcon/> </IconButton> <Typography>Linkedin</Typography> </a>) :
-                                            (key === 'Resume') ? (<a key={key} href={`${value}`} target="_blank" className={classes.link}> <IconButton> <DescriptionIcon/> </IconButton> <Typography>Resume</Typography> </a>) :
-                                            (key === 'GitHub') ? (<a key={key} href={`${value}`} target="_blank" className={classes.link}> <IconButton> <GitHubIcon/> </IconButton> <Typography>GitHub</Typography> </a>) :
-                                            (key === 'Devpost') ? (<a key={key} href={`${value}`} target="_blank" className={classes.link}> <IconButton> <img className={classes.imgIcon} src={devpost}/> </IconButton> <Typography>Devpost</Typography> </a>) : 
-                                            (<a key={key} href={`${value}`} target="_blank" className={classes.link}> <IconButton> <MailIcon/> </IconButton>  <Typography>Email</Typography> </a>) 
-                                        )   
-                                    )
-                                }
+                                {Object.entries(introText.links).map(([label, href]) => (
+                                    <a key={label} href={href} target={label === 'Email' ? undefined : '_blank'} rel="noopener noreferrer" className={classes.link}>
+                                        <span aria-hidden="true" className={classes.linkIcon}>{profileIcons[label]}</span>
+                                        <Typography component="span">{label}</Typography>
+                                    </a>
+                                ))}
                             </div>
                         </div>
                     </div>

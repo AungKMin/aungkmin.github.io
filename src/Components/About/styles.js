@@ -1,12 +1,15 @@
 import { makeStyles } from 'tss-react/mui';
 
-import { DARKBLUE, LIGHTBLUE, LIGHTGRAY, DARKGRAY, SEMIBLUE, SEMIGRAY } from '../../constants/constants.js';
+import { DARKBLUE, LIGHTGRAY, SEMIGRAY } from '../../constants/constants.js';
 
 export default makeStyles()((theme) => ({
         content: {
             flexGrow: 1,
-            height: `calc(99vh - ${theme.mixins.toolbar.minHeight}px)`,
-            backgroundColor: LIGHTGRAY
+            minWidth: 0,
+            minHeight: '100vh',
+            display: 'flex',
+            flexDirection: 'column',
+            backgroundColor: SEMIGRAY
         },
 
         toolbarHeight: theme.mixins.toolbar,
@@ -15,7 +18,7 @@ export default makeStyles()((theme) => ({
         container: { 
             display: 'flex',
             alignItems: 'center',
-            height: '100%', 
+            flexGrow: 1,
             backgroundColor: SEMIGRAY,
             [theme.breakpoints.down('lg')]: {  // making content start at top instead of middle
                 alignItems: 'start',
@@ -34,7 +37,7 @@ export default makeStyles()((theme) => ({
             // overflow: 'overlay',
             display: 'flex',
             // alignItems: 'stretch',
-            flexFlow: 'no-wrap',
+            flexFlow: 'nowrap',
             [theme.breakpoints.down('lg')]: { // let the text box wrap down if the screen is small
                 flexFlow: 'wrap',
             },
@@ -43,24 +46,22 @@ export default makeStyles()((theme) => ({
         // box with about profile pic
         profileBox: { 
             backgroundColor: LIGHTGRAY,
-            // height: 568,
-            height: 500,
             flexShrink: 0,
             [theme.breakpoints.down('lg')]: { // make the profile pic box span the screen and let it shrink to fit smaller screen 
                 flexShrink: 1, 
                 width: '100%', 
                 display: 'flex',
-                justifyItems: 'center',
+                justifyContent: 'center',
             }
         },
 
         // actual profile pic
         profileImage: { 
-            height: '100%',
-            [theme.breakpoints.down('lg')]: { // center profile image if screen is small
-                marginLeft: 'auto',
-                marginRight: 'auto'
-            }
+            display: 'block',
+            width: 375,
+            maxWidth: '100%',
+            height: 'auto',
+            alignSelf: 'flex-start',
         },
 
         // box with about text
@@ -85,7 +86,7 @@ export default makeStyles()((theme) => ({
             backgroundColor: LIGHTGRAY,
             // marginBottom: '0', 
             [theme.breakpoints.down('lg')]: { // make the text box span the entire screen and reduce padding if screen is small
-                margin: '0.5rem, 0.75rem'
+                margin: '0.5rem 0.75rem'
             },
         },
 
@@ -105,21 +106,22 @@ export default makeStyles()((theme) => ({
             backgroundColor: DARKBLUE,
             color: LIGHTGRAY,
             marginTop: '2rem',
-            '&:hover': { 
-                backgroundColor: SEMIBLUE
+            '&:hover, &.Mui-focusVisible': {
+                backgroundColor: '#002670'
             }
         },
 
-        // for icons that are img tags
-        imgIcon: { 
-            width: 28,
+        linkIcon: {
+            display: 'flex',
+            padding: 12,
+            color: theme.palette.action.active,
         },
 
         // container for link bar (necessary to fix resizing error for small screens)
         linkBarContainer: { 
             marginTop: 'auto',
             width: '100%',
-            backgroundColor: 'pink'
+            backgroundColor: LIGHTGRAY
         },
 
         // container containing the links
@@ -129,7 +131,7 @@ export default makeStyles()((theme) => ({
             backgroundColor: LIGHTGRAY,
             padding: '1.5rem 2.25rem', 
             [theme.breakpoints.down('lg')]: { // make the text box span the entire screen and reduce padding if screen is small
-                margin: '0.5rem, 0.75rem'
+                padding: '0.5rem 0.75rem'
             },
             '& > *': { 
                 marginLeft: '0.5rem',
@@ -142,7 +144,10 @@ export default makeStyles()((theme) => ({
             textDecoration: 'none',
             color: 'inherit',
             display: 'flex',
-            alignItems: 'center'
+            alignItems: 'center',
+            '&:hover, &:focus-visible': {
+                textDecoration: 'underline'
+            }
         },
 
     })

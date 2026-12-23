@@ -10,6 +10,8 @@ const useStyles = makeStyles()((theme) => ({
 
     content: {
         flexGrow: 1,
+        minWidth: 0,
+        minHeight: '100vh',
         padding: theme.spacing(3),
         backgroundColor: SEMIGRAY
     },

@@ -12,7 +12,7 @@ function App() {
         <div style={{display: 'flex'}}>
         <Drawer/>
         <Routes>
-          <Route path="/" element={ <Navigate to="/about" replace/> }/>
+          <Route path="*" element={<Navigate to="/about" replace/>}/>
           <Route path="/about" element={<About/>}/>
           <Route path="/projects" element={<Projects/>}/>
         </Routes>
